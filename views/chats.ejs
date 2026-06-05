@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Chats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>View All Chats</h2>
+    <form method="GET" action="/chats/new">
+        <button>Add New Chat</button>
+    </form>
+    <div class="outer">
+        <% for(let chat of allChats) { %>
+                <div class="chat">
+                    <h4>From : <%= chat.from %></h4>
+                    <h4>To : <%= chat.to %></h4>
+                    <p class="mssg">
+                        <%= chat.mssg %>
+                    </p>
+                    <form method="GET" action="/chats/<%= chat.id %>/edit">
+                        <button class="editBtn">Edit</button>
+                    </form>
+                    <br>
+                    <form method="POST" action="/chats/<%= chat.id %>?_method=DELETE" class="deleteForm">
+                        <button class="editBtn">Delete</button>
+                    </form>
+                    <hr>
+                    <p class="date">
+                        <%= chat.created_at.toString().split(" ")[4] %>
+                        <br>
+                        <%= chat.created_at.toString().split(" ").slice(0, 4).join(" ") %>
+                    </p>
+                </div>
+        <% } %>
+    </div>
+    <script>
+        const deletePosts = document.querySelectorAll(".deleteForm");
+        for(let post of deletePosts){
+            post.addEventListener("submit", (event)=>{
+                let confirmDelete = confirm("Do you want to delete this post?");
+                if(!confirmDelete)  event.preventDefault();
+            })
+        }
+    </script>
+</body>
+</html>
